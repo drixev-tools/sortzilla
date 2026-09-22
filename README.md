@@ -29,6 +29,7 @@ yarn add @drixev/sortzilla
 - Counting Sort
 - Radix Sort
 - Shell Sort
+- Bucket Sort
 
 ---
 

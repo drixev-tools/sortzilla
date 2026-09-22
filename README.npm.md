@@ -37,6 +37,7 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Counting Sort
 - Radix Sort
 - Shell Sort
+- Bucket Sort
 
 ---
 

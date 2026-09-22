@@ -1,4 +1,5 @@
 import BubbleSort from './src/sorts/BubbleSort';
+import BucketSort from './src/sorts/BucketSort';
 import CountingSort from './src/sorts/CountingSort';
 import HeapSort from './src/sorts/HeapSort';
 import InsertionSort from './src/sorts/InsertionSort';
@@ -13,6 +14,12 @@ export function bubbleSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
   const bubbleSort = new BubbleSort({ ascending });
   return bubbleSort.sort(array, field);
+}
+
+export function bucketSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const bucketSort = new BucketSort({ ascending });
+  return bucketSort.sort(array, field);
 }
 
 export function countingSort<T extends SortTypes>(props: SortProps<T>) {

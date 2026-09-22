@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   bubbleSort,
+  bucketSort,
   countingSort,
   heapSort,
   insertionSort,
@@ -37,6 +38,25 @@ describe('Sort using index import ', () => {
 
     it('Should sort object array', () => {
       const result = bubbleSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
+
+  describe('bucketSort', () => {
+    it('Should sort number array', () => {
+      const result = bucketSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = bucketSort({ array: objectArray, field: 'value' });
 
       expect([...result]).toEqual([
         { name: 'apple', value: 3 },
@@ -262,6 +282,7 @@ describe('Sort using index import ', () => {
   describe('does not mutate the caller-provided array', () => {
     const sorters: Record<string, (props: { array: number[] }) => unknown> = {
       bubbleSort,
+      bucketSort,
       countingSort,
       heapSort,
       insertionSort,
