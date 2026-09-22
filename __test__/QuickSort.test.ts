@@ -80,6 +80,14 @@ describe('QuickSort test', () => {
         'Pivot must be inside of the array',
       );
     });
+
+    it('Should sort array with pivot index 0 (falsy but valid index)', () => {
+      const quickSort = new QuickSort({ ipivot: 0 });
+      const sorted = quickSort.sort(arrayToBeSorted);
+      const result = [...sorted];
+      const expected = [3, 4, 5, 8];
+      expect(result).toEqual(expected);
+    });
   });
 
   describe('Sort descending', () => {
@@ -141,6 +149,24 @@ describe('QuickSort test', () => {
       const sorted = quickSort.sort(single, 'id');
       const result = [...sorted];
       expect(result).toEqual([...single]);
+    });
+
+    it('Should honor a custom pivot on every call when the same instance sorts twice', () => {
+      const quickSort = new QuickSort({ ipivot: 1 });
+
+      const first = [...quickSort.sort([5, 3, 8, 4])];
+      expect(first).toEqual([3, 4, 5, 8]);
+
+      const second = [...quickSort.sort([9, 2, 6, 1])];
+      expect(second).toEqual([1, 2, 6, 9]);
+    });
+
+    it('Should not mutate the caller-provided array', () => {
+      const quickSort = new QuickSort();
+      const original = [5, 3, 8, 4];
+      const originalCopy = [...original];
+      quickSort.sort(original);
+      expect(original).toEqual(originalCopy);
     });
   });
 });

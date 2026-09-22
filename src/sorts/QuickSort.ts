@@ -23,24 +23,24 @@ export default class QuickSort<T extends string | number | object>
     array: T[],
     field?: T extends object ? keyof T : undefined,
   ): T[] & IOrderSort<T> {
-    if (array.length <= 1) {
-      return Object.assign(array, { ...OrderBy(array, field) });
-    }
-
-    if (this.ipivotStart && this.ipivotStart >= array.length) {
-      throw new Error('Pivot must be inside of the array');
-    }
+    this.firstLoop = true;
 
     const result = validateArray(array, field);
 
-    if (result.length === 0) {
-      return Object.assign(result, {
-        ...OrderBy(result, field),
-      });
+    if (result.length <= 1) {
+      return Object.assign(result, { ...OrderBy(result, field) });
+    }
+
+    if (
+      this.ipivotStart !== undefined &&
+      this.ipivotStart >= 0 &&
+      this.ipivotStart >= result.length
+    ) {
+      throw new Error('Pivot must be inside of the array');
     }
 
     const low: number = 0;
-    const high: number = array.length - 1;
+    const high: number = result.length - 1;
 
     this.quick(result, low, high, field);
 
@@ -50,22 +50,42 @@ export default class QuickSort<T extends string | number | object>
 
   private quick(array: T[], low: number, high: number, field?: keyof T) {
     if (low < high) {
-      let pivot;
+      let pivotIndex: number | undefined;
 
-      if (this.ipivotStart && this.firstLoop && this.ipivotStart >= 0) {
-        pivot = this.ipivotStart;
-
+      if (
+        this.firstLoop &&
+        this.ipivotStart !== undefined &&
+        this.ipivotStart >= 0
+      ) {
+        pivotIndex = this.ipivotStart;
         this.firstLoop = false;
-      } else {
-        pivot = this.partition(array, low, high, field);
       }
+
+      const pivot = this.partition(array, low, high, field, pivotIndex);
 
       this.quick(array, low, pivot - 1, field);
       this.quick(array, pivot + 1, high, field);
     }
   }
 
-  private partition(array: T[], low: number, high: number, field?: keyof T) {
+  private partition(
+    array: T[],
+    low: number,
+    high: number,
+    field?: keyof T,
+    pivotIndex?: number,
+  ) {
+    // A caller-chosen pivot index only picks which VALUE partitions this
+    // split; the element still has to go through the same scan-and-swap
+    // below to land in its correct position. Otherwise, with no random
+    // pivot given, use one to avoid the O(n^2) worst case a fixed
+    // last-element pivot hits on already sorted/reverse-sorted input.
+    const chosenIndex =
+      pivotIndex !== undefined
+        ? pivotIndex
+        : low + Math.floor(Math.random() * (high - low + 1));
+    [array[chosenIndex], array[high]] = [array[high], array[chosenIndex]];
+
     let pivot;
 
     if (field) {

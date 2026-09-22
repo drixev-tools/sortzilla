@@ -5,14 +5,7 @@ import InsertionSort from './src/sorts/InsertionSort';
 import MergeSort from './src/sorts/MergeSort';
 import QuickSort from './src/sorts/QuickSort';
 import SelectionSort from './src/sorts/SelectionSort';
-
-type SortTypes = string | number | object;
-
-interface SortProps<T extends SortTypes> {
-  array: T[];
-  field?: T extends object ? keyof T : undefined;
-  ascending?: boolean;
-}
+import { SortProps, SortTypes } from './src/typeProps';
 
 export function bubbleSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;

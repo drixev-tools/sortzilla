@@ -212,4 +212,27 @@ describe('Sort using index import ', () => {
       ]);
     });
   });
+
+  describe('does not mutate the caller-provided array', () => {
+    const sorters: Record<string, (props: { array: number[] }) => unknown> = {
+      bubbleSort,
+      countingSort,
+      heapSort,
+      insertionSort,
+      mergeSort,
+      quickSort,
+      selectionSort,
+    };
+
+    for (const [name, sortFn] of Object.entries(sorters)) {
+      it(`${name} leaves the input array untouched`, () => {
+        const original = [5, 3, 8, 1];
+        const originalCopy = [...original];
+
+        sortFn({ array: original });
+
+        expect(original).toEqual(originalCopy);
+      });
+    }
+  });
 });

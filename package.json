@@ -1,13 +1,13 @@
 {
-  "name": "@drixev-tools/sortzilla",
+  "name": "@drixev/sortzilla",
   "author": "drixev",
   "version": "0.6.0",
   "description": "Sorts Algorithms in your hand",
   "readme": "README.npm.md",
   "scripts": {
-    "build": "tsup --clean",
-    "dev": "tsup ./index.ts --watch",
-    "start": "npx tsc index.ts && node index.js",
+    "build": "node esbuild.js",
+    "dev": "node esbuild.js --watch",
+    "start": "npx tsx index.ts",
     "check-size": "node check/check-gzip-size.js",
     "lint": "eslint src --ext .ts",
     "format": "npx prettier --write .",
@@ -53,8 +53,8 @@
     "eslint": "^9.33.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
+    "esbuild": "^0.28.2",
     "prettier": "^3.6.2",
-    "tsup": "^8.5.0",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.40.0",
     "vitest": "^3.2.4"

@@ -119,6 +119,8 @@ type QuickSortProp = SortProps<T> & { ipivot?: number };
 ```
 
 - `ipivot` _(number, default: -1)_ → index for pivot selection (-1 = random).
+  A non-negative `ipivot` only fixes the pivot for the **initial** partition
+  of the whole array; recursive sub-partitions always use a random pivot.
 
 ---
 

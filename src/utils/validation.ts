@@ -1,6 +1,6 @@
 export function validateArray<T>(input: T[], field?: keyof T): T[] {
   if (!field) {
-    return input;
+    return input.slice();
   }
 
   if (input.length === 0) {

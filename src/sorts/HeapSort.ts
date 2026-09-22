@@ -47,12 +47,12 @@ export default class HeapSort<T extends string | number | object>
 
     // If left child is larger than root
 
-    if (left < n && this.isValidHapify(arr[left], arr[largest], field)) {
+    if (left < n && this.isValidHeapify(arr[left], arr[largest], field)) {
       largest = left;
     }
 
     // If right child is larger than largest so far
-    if (right < n && this.isValidHapify(arr[right], arr[largest], field)) {
+    if (right < n && this.isValidHeapify(arr[right], arr[largest], field)) {
       largest = right;
     }
 
@@ -65,7 +65,7 @@ export default class HeapSort<T extends string | number | object>
     }
   }
 
-  private isValidHapify<T>(a: T, b: T, field?: keyof T): boolean {
+  private isValidHeapify(a: T, b: T, field?: keyof T): boolean {
     const value = getCurrentValue(a, field);
     const root = getCurrentValue(b, field);
 
