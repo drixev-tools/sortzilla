@@ -8,6 +8,7 @@ import {
   quickSort,
   radixSort,
   selectionSort,
+  shellSort,
 } from '../index';
 
 describe('Sort using index import ', () => {
@@ -233,6 +234,31 @@ describe('Sort using index import ', () => {
     });
   });
 
+  describe('shellSort', () => {
+    it('Should sort string array', () => {
+      const result = shellSort({ array: stringArray });
+
+      expect([...result]).toEqual(['apple', 'banana', 'cherry', 'date']);
+    });
+
+    it('Should sort number array', () => {
+      const result = shellSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = shellSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
+
   describe('does not mutate the caller-provided array', () => {
     const sorters: Record<string, (props: { array: number[] }) => unknown> = {
       bubbleSort,
@@ -243,6 +269,7 @@ describe('Sort using index import ', () => {
       quickSort,
       radixSort,
       selectionSort,
+      shellSort,
     };
 
     for (const [name, sortFn] of Object.entries(sorters)) {
