@@ -35,6 +35,7 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Quick Sort
 - Heap Sort
 - Counting Sort
+- Radix Sort
 
 ---
 

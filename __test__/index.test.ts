@@ -6,6 +6,7 @@ import {
   insertionSort,
   mergeSort,
   quickSort,
+  radixSort,
   selectionSort,
 } from '../index';
 
@@ -188,6 +189,25 @@ describe('Sort using index import ', () => {
     });
   });
 
+  describe('radixSort', () => {
+    it('Should sort number array', () => {
+      const result = radixSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = radixSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
+
   describe('quickSort', () => {
     it('Should sort string array', () => {
       const result = selectionSort({ array: stringArray });
@@ -221,6 +241,7 @@ describe('Sort using index import ', () => {
       insertionSort,
       mergeSort,
       quickSort,
+      radixSort,
       selectionSort,
     };
 

@@ -27,6 +27,7 @@ yarn add @drixev/sortzilla
 - Quick Sort
 - Heap Sort
 - Counting Sort
+- Radix Sort
 
 ---
 

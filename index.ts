@@ -4,6 +4,7 @@ import HeapSort from './src/sorts/HeapSort';
 import InsertionSort from './src/sorts/InsertionSort';
 import MergeSort from './src/sorts/MergeSort';
 import QuickSort from './src/sorts/QuickSort';
+import RadixSort from './src/sorts/RadixSort';
 import SelectionSort from './src/sorts/SelectionSort';
 import { SortProps, SortTypes } from './src/typeProps';
 
@@ -43,6 +44,12 @@ export function quickSort<T extends SortTypes>(
   const { ascending, array, field, ipivot } = props;
   const quickSort = new QuickSort({ ascending, ipivot });
   return quickSort.sort(array, field);
+}
+
+export function radixSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const radixSort = new RadixSort({ ascending });
+  return radixSort.sort(array, field);
 }
 
 export function selectionSort<T extends SortTypes>(props: SortProps<T>) {
