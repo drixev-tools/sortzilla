@@ -50,3 +50,14 @@ describe('ValidateArray test', () => {
     expect(result).toEqual(data);
   });
 });
+
+describe('validateArray non-array input', () => {
+  it.each([null, undefined, 'abc', 5, {}])(
+    'Should throw a clear error for %s',
+    (input) => {
+      expect(() => validateArray(input as unknown as number[])).toThrow(
+        'Input must be an array.',
+      );
+    },
+  );
+});

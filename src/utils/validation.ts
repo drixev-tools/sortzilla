@@ -1,4 +1,8 @@
 export function validateArray<T>(input: T[], field?: keyof T): T[] {
+  if (!Array.isArray(input)) {
+    throw new TypeError('Input must be an array.');
+  }
+
   if (!field) {
     return input.slice();
   }
