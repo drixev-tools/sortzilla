@@ -29,6 +29,18 @@
     "heap",
     "quick",
     "selection",
+    "counting",
+    "radix",
+    "shell",
+    "bucket",
+    "cocktail",
+    "cocktail-shaker",
+    "comb",
+    "tim",
+    "gnome",
+    "cycle",
+    "bitonic",
+    "tree",
     "orderby"
   ],
   "files": [
