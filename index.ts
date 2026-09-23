@@ -1,6 +1,7 @@
 import BubbleSort from './src/sorts/BubbleSort';
 import BucketSort from './src/sorts/BucketSort';
 import CocktailShakerSort from './src/sorts/CocktailShakerSort';
+import CombSort from './src/sorts/CombSort';
 import CountingSort from './src/sorts/CountingSort';
 import HeapSort from './src/sorts/HeapSort';
 import InsertionSort from './src/sorts/InsertionSort';
@@ -27,6 +28,12 @@ export function cocktailShakerSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
   const cocktailShakerSort = new CocktailShakerSort({ ascending });
   return cocktailShakerSort.sort(array, field);
+}
+
+export function combSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const combSort = new CombSort({ ascending });
+  return combSort.sort(array, field);
 }
 
 export function countingSort<T extends SortTypes>(props: SortProps<T>) {
