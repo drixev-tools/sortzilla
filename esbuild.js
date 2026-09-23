@@ -21,10 +21,38 @@ function generateTypes() {
     stdio: 'inherit',
   });
 
-  // tsc emits dist/index.d.ts; duplicate it as dist/index.d.cts for the CJS
-  // require path since there is no conditional type difference between the
-  // ESM and CJS builds.
-  fs.copyFileSync(`${outDir}/index.d.ts`, `${outDir}/index.d.cts`);
+  splitDeclarations(outDir);
+}
+
+// The package is "type": "module", so under NodeNext/Node16 every .d.ts is
+// ESM and every .d.cts is CJS, and each kind may only import its own kind.
+// tsc emits extensionless specifiers, which ESM resolution rejects. Rewrite
+// each .d.ts to import "./x.js" and emit a sibling .d.cts importing "./x.cjs".
+function splitDeclarations(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = `${dir}/${entry.name}`;
+
+    if (entry.isDirectory()) {
+      splitDeclarations(full);
+    } else if (entry.name.endsWith('.d.ts')) {
+      const source = fs.readFileSync(full, 'utf8');
+      fs.writeFileSync(
+        full.replace(/\.d\.ts$/, '.d.cts'),
+        withExtension(source, '.cjs'),
+      );
+      fs.writeFileSync(full, withExtension(source, '.js'));
+    }
+  }
+}
+
+function withExtension(source, extension) {
+  return source.replace(
+    /(\bfrom\s*|\bimport\(\s*)(['"])(\.{1,2}\/[^'"]*?)\2/g,
+    (match, prefix, quote, spec) =>
+      /\.[cm]?[jt]s$/.test(spec)
+        ? match
+        : `${prefix}${quote}${spec}${extension}${quote}`,
+  );
 }
 
 if (watch) {
