@@ -34,6 +34,7 @@ yarn add @drixev/sortzilla
 - Comb Sort
 - Tim Sort
 - Gnome Sort
+- Cycle Sort
 
 ---
 

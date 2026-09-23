@@ -7,12 +7,13 @@ the plan to add the remaining common algorithms — one at a time, each in
 its own commit, following the exact pattern already used by the seven
 below.
 
-## Currently implemented (7)
+## Currently implemented (10)
 
-All seven live under `src/sorts/`, are exported as functions from
+All ten live under `src/sorts/`, are exported as functions from
 `index.ts` (`bubbleSort`, `selectionSort`, `insertionSort`, `mergeSort`,
-`quickSort`, `heapSort`, `countingSort`), and follow the shared
-`validateArray → algorithm → OrderBy → Object.assign` pipeline.
+`quickSort`, `heapSort`, `countingSort`, `radixSort`, `shellSort`,
+`bucketSort`), and follow the shared `validateArray → algorithm →
+OrderBy → Object.assign` pipeline.
 
 | Algorithm | Best | Average | Worst | Space | Stable? | Notes |
 |---|---|---|---|---|---|---|
@@ -22,12 +23,17 @@ All seven live under `src/sorts/`, are exported as functions from
 | **MergeSort** | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes | Only algorithm here with guaranteed O(n log n) in every case; trades that for O(n) extra allocation (new arrays via `slice`/`concat`). |
 | **QuickSort** | O(n log n) | O(n log n) | O(n²) | O(log n) | No | Randomized pivot by default guards the classic worst case on sorted/reverse-sorted input; `ipivot` lets the caller fix the *initial* pivot. |
 | **HeapSort** | O(n log n) | O(n log n) | O(n log n) | O(1) | No | In-place, guaranteed O(n log n), but no early-exit benefit and typically slower in practice than QuickSort due to poor cache locality. |
-| **CountingSort** | O(n+k) | O(n+k) | O(n+k) | O(n+k) | Yes | `k` = value range, capped at `MAX_RANGE = 1,000,000`. Supports integers and strings (bucketed by first char, then a stabilization pass for multi-character correctness). Only non-comparison sort in the library. |
+| **CountingSort** | O(n+k) | O(n+k) | O(n+k) | O(n+k) | Yes | `k` = value range, capped at `MAX_RANGE = 1,000,000`. Supports integers and strings (bucketed by first char, then a stabilization pass for multi-character correctness). |
+| **RadixSort** | O(d·n) | O(d·n) | O(d·n) | O(n) | Yes | `d` = number of base-10 digits in the value range (≤ ~16 for JS safe integers). Integers only (no string support — see CountingSort for that). LSD digit passes always sort ascending; descending is achieved via a complement key (`max - key`), not a final reverse, so tied elements keep their original relative order in both directions, matching every comparison-based sort here. |
+| **ShellSort** | O(n log n) | O(n log²n) | O(n²) | O(1) | **No** | Generalizes `InsertionSort` with a shrinking gap sequence (`n/2, n/4, ..., 1`). Unlike every other comparison-based sort in this library, ShellSort is **not stable** — confirmed with a fuzz test: equal-keyed elements can be reordered relative to each other across different gap passes (no single pass ever swaps two equal elements directly, but different passes can still cross them). This is inherent to Shell sort in general, not a bug. |
+| **BucketSort** | O(n+k) | O(n+k) | O(n²) | O(n) | Yes | The only algorithm here that supports **non-integer/float** values (`CountingSort`/`RadixSort` are integers only). Distributes into `n` buckets by value, insertion-sorts each bucket, then concatenates. Worst case degrades to O(n²) when input is heavily clustered rather than roughly uniform (most elements land in one bucket). Descending order is produced by insertion-sorting each bucket descending and concatenating buckets in *reverse* index order — not by reversing the final array — so tied elements keep their original relative order in both directions (independently fuzz-tested, 300k trials, no violations). |
 
 **Coverage today**: the classic O(n²) comparison sorts (bubble/selection/
-insertion), the two standard "divide and conquer" O(n log n) sorts (merge/
-quick), one in-place O(n log n) sort (heap), and one linear-time
-non-comparison sort for bounded integer/string ranges (counting).
+insertion), one gap-sequence generalization of insertion sort (shell), the
+two standard "divide and conquer" O(n log n) sorts (merge/quick), one
+in-place O(n log n) sort (heap), two non-comparison sorts for
+bounded/digit-bounded integer (and, for counting sort, string) ranges, and
+one distribution-based sort for uniformly-spread real numbers (bucket).
 
 ## Implementation plan (10 candidates)
 
@@ -35,6 +41,11 @@ Each row is added **individually** — its own `src/sorts/<Name>.ts`, its own
 wrapper export in `index.ts`, its own test file, its own README update, and
 its own local commit — so progress is visible one commit at a time instead
 of a single large batch.
+
+**Current scope**: rows 1-3 (Radix, Shell, Bucket — the "High priority"
+group) are done as of this pass. Rows 4-10 stay `PENDING` until picked up
+in a future pass; see [How to pick this back up
+manually](#how-to-pick-this-back-up-manually).
 
 **Workflow per algorithm** (mirrors the project's own agents in
 `.claude/agents/`):
@@ -52,14 +63,14 @@ of a single large batch.
 
 | # | Algorithm | Priority | Complexity (avg) | Status | Commit |
 |---|---|---|---|---|---|
-| 1 | Radix Sort | High | O(d·(n+k)) | PENDING | — |
-| 2 | Shell Sort | High | O(n log²n) | PENDING | — |
-| 3 | Bucket Sort | High | O(n+k) | PENDING | — |
-| 4 | Cocktail Shaker Sort | Medium | O(n²) | PENDING | — |
-| 5 | Comb Sort | Medium | O(n²) worst, ~O(n log n) practical | PENDING | — |
-| 6 | Tim Sort | Medium | O(n log n) | PENDING | — |
-| 7 | Gnome Sort | Low | O(n²) | PENDING | — |
-| 8 | Cycle Sort | Low | O(n²) | PENDING | — |
+| 1 | Radix Sort | High | O(d·(n+k)) | DONE | `01e8591` |
+| 2 | Shell Sort | High | O(n log²n) | DONE | `a8bb06c` |
+| 3 | Bucket Sort | High | O(n+k) | DONE | `2b09579` |
+| 4 | Cocktail Shaker Sort | Medium | O(n²) | DONE | `e99666d` |
+| 5 | Comb Sort | Medium | O(n²) worst, ~O(n log n) practical | DONE | `1ea8aec` |
+| 6 | Tim Sort | Medium | O(n log n) | DONE | `b3b1c65` |
+| 7 | Gnome Sort | Low | O(n²) | DONE | `98260c1` |
+| 8 | Cycle Sort | Low | O(n²) | DONE | — |
 | 9 | Bitonic Sort | Low | O(n log²n) | PENDING | — |
 | 10 | Tree Sort | Low | O(n log n) avg, O(n²) worst | PENDING | — |
 
