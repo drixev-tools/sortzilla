@@ -5,7 +5,7 @@ export function OrderBy<T>(array: T[], field?: keyof T): IOrderSort<T> {
     byDesc: () => {
       if (field) {
         return [
-          ...array.sort((a, b) => {
+          ...[...array].sort((a, b) => {
             if ((a as T)[field] < (b as T)[field]) return 1;
             if ((a as T)[field] > (b as T)[field]) return -1;
             return 0;
@@ -13,7 +13,7 @@ export function OrderBy<T>(array: T[], field?: keyof T): IOrderSort<T> {
         ];
       } else {
         return [
-          ...array.sort((a, b) => {
+          ...[...array].sort((a, b) => {
             if (a < b) return 1;
             if (a > b) return -1;
             return 0;
@@ -24,7 +24,7 @@ export function OrderBy<T>(array: T[], field?: keyof T): IOrderSort<T> {
     byAsc: () => {
       if (field) {
         return [
-          ...array.sort((a, b) => {
+          ...[...array].sort((a, b) => {
             if ((a as T)[field] > (b as T)[field]) return 1;
             if ((a as T)[field] < (b as T)[field]) return -1;
             return 0;
@@ -32,7 +32,7 @@ export function OrderBy<T>(array: T[], field?: keyof T): IOrderSort<T> {
         ];
       } else {
         return [
-          ...array.sort((a, b) => {
+          ...[...array].sort((a, b) => {
             if (a > b) return 1;
             if (a < b) return -1;
             return 0;

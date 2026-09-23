@@ -103,3 +103,15 @@ describe('Orderby Test', () => {
     ]);
   });
 });
+
+describe('OrderBy does not mutate its source array', () => {
+  it('Should leave the source array untouched on byAsc and byDesc', () => {
+    const source = [5, 3, 8, 4];
+    const order = OrderBy(source);
+
+    expect(order.byAsc()).toEqual([3, 4, 5, 8]);
+    expect(source).toEqual([5, 3, 8, 4]);
+    expect(order.byDesc()).toEqual([8, 5, 4, 3]);
+    expect(source).toEqual([5, 3, 8, 4]);
+  });
+});
