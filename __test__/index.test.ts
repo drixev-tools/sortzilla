@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  bitonicSort,
   bubbleSort,
   bucketSort,
   cocktailShakerSort,
@@ -27,6 +28,31 @@ describe('Sort using index import ', () => {
 
   const stringArray = ['banana', 'cherry', 'apple', 'date'];
   const numberArray = [5, 3, 8, 4];
+
+  describe('bitonicSort', () => {
+    it('Should sort string array', () => {
+      const result = bitonicSort({ array: stringArray });
+
+      expect([...result]).toEqual(['apple', 'banana', 'cherry', 'date']);
+    });
+
+    it('Should sort number array', () => {
+      const result = bitonicSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = bitonicSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
 
   describe('bubbleSort', () => {
     it('Should sort string array', () => {
@@ -411,6 +437,7 @@ describe('Sort using index import ', () => {
 
   describe('does not mutate the caller-provided array', () => {
     const sorters: Record<string, (props: { array: number[] }) => unknown> = {
+      bitonicSort,
       bubbleSort,
       bucketSort,
       cocktailShakerSort,

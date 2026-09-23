@@ -1,3 +1,4 @@
+import BitonicSort from './src/sorts/BitonicSort';
 import BubbleSort from './src/sorts/BubbleSort';
 import BucketSort from './src/sorts/BucketSort';
 import CocktailShakerSort from './src/sorts/CocktailShakerSort';
@@ -14,6 +15,12 @@ import SelectionSort from './src/sorts/SelectionSort';
 import ShellSort from './src/sorts/ShellSort';
 import TimSort from './src/sorts/TimSort';
 import { SortProps, SortTypes } from './src/typeProps';
+
+export function bitonicSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const bitonicSort = new BitonicSort({ ascending });
+  return bitonicSort.sort(array, field);
+}
 
 export function bubbleSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;

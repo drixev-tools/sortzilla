@@ -35,6 +35,7 @@ yarn add @drixev/sortzilla
 - Tim Sort
 - Gnome Sort
 - Cycle Sort
+- Bitonic Sort
 
 ---
 

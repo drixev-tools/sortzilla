@@ -43,6 +43,7 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Tim Sort
 - Gnome Sort
 - Cycle Sort
+- Bitonic Sort
 
 ---
 
