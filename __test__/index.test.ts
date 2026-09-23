@@ -361,7 +361,7 @@ describe('Sort using index import ', () => {
     });
   });
 
-  describe('quickSort', () => {
+  describe('selectionSort', () => {
     it('Should sort string array', () => {
       const result = selectionSort({ array: stringArray });
 

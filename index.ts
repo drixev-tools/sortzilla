@@ -19,67 +19,67 @@ import { SortProps, SortTypes } from './src/typeProps';
 
 export function bitonicSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const bitonicSort = new BitonicSort({ ascending });
+  const bitonicSort = new BitonicSort<T>({ ascending });
   return bitonicSort.sort(array, field);
 }
 
 export function bubbleSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const bubbleSort = new BubbleSort({ ascending });
+  const bubbleSort = new BubbleSort<T>({ ascending });
   return bubbleSort.sort(array, field);
 }
 
 export function bucketSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const bucketSort = new BucketSort({ ascending });
+  const bucketSort = new BucketSort<T>({ ascending });
   return bucketSort.sort(array, field);
 }
 
 export function cocktailShakerSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const cocktailShakerSort = new CocktailShakerSort({ ascending });
+  const cocktailShakerSort = new CocktailShakerSort<T>({ ascending });
   return cocktailShakerSort.sort(array, field);
 }
 
 export function combSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const combSort = new CombSort({ ascending });
+  const combSort = new CombSort<T>({ ascending });
   return combSort.sort(array, field);
 }
 
 export function countingSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const cointingSort = new CountingSort({ ascending });
+  const cointingSort = new CountingSort<T>({ ascending });
   return cointingSort.sort(array, field);
 }
 
 export function cycleSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const cycleSort = new CycleSort({ ascending });
+  const cycleSort = new CycleSort<T>({ ascending });
   return cycleSort.sort(array, field);
 }
 
 export function gnomeSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const gnomeSort = new GnomeSort({ ascending });
+  const gnomeSort = new GnomeSort<T>({ ascending });
   return gnomeSort.sort(array, field);
 }
 
 export function heapSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const heapSort = new HeapSort({ ascending });
+  const heapSort = new HeapSort<T>({ ascending });
   return heapSort.sort(array, field);
 }
 
 export function insertionSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const insertionSort = new InsertionSort({ ascending });
+  const insertionSort = new InsertionSort<T>({ ascending });
   return insertionSort.sort(array, field);
 }
 
 export function mergeSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const mergeSort = new MergeSort({ ascending });
+  const mergeSort = new MergeSort<T>({ ascending });
   return mergeSort.sort(array, field);
 }
 
@@ -87,36 +87,36 @@ export function quickSort<T extends SortTypes>(
   props: SortProps<T> & { ipivot?: number },
 ) {
   const { ascending, array, field, ipivot } = props;
-  const quickSort = new QuickSort({ ascending, ipivot });
+  const quickSort = new QuickSort<T>({ ascending, ipivot });
   return quickSort.sort(array, field);
 }
 
 export function radixSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const radixSort = new RadixSort({ ascending });
+  const radixSort = new RadixSort<T>({ ascending });
   return radixSort.sort(array, field);
 }
 
 export function selectionSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const selectionSort = new SelectionSort({ ascending });
+  const selectionSort = new SelectionSort<T>({ ascending });
   return selectionSort.sort(array, field);
 }
 
 export function shellSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const shellSort = new ShellSort({ ascending });
+  const shellSort = new ShellSort<T>({ ascending });
   return shellSort.sort(array, field);
 }
 
 export function timSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const timSort = new TimSort({ ascending });
+  const timSort = new TimSort<T>({ ascending });
   return timSort.sort(array, field);
 }
 
 export function treeSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
-  const treeSort = new TreeSort({ ascending });
+  const treeSort = new TreeSort<T>({ ascending });
   return treeSort.sort(array, field);
 }
