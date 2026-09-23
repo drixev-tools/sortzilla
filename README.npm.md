@@ -40,6 +40,7 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Bucket Sort
 - Cocktail Shaker Sort
 - Comb Sort
+- Tim Sort
 
 ---
 

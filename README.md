@@ -32,6 +32,7 @@ yarn add @drixev/sortzilla
 - Bucket Sort
 - Cocktail Shaker Sort
 - Comb Sort
+- Tim Sort
 
 ---
 

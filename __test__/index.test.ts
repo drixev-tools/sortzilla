@@ -12,6 +12,7 @@ import {
   radixSort,
   selectionSort,
   shellSort,
+  timSort,
 } from '../index';
 
 describe('Sort using index import ', () => {
@@ -331,6 +332,31 @@ describe('Sort using index import ', () => {
     });
   });
 
+  describe('timSort', () => {
+    it('Should sort string array', () => {
+      const result = timSort({ array: stringArray });
+
+      expect([...result]).toEqual(['apple', 'banana', 'cherry', 'date']);
+    });
+
+    it('Should sort number array', () => {
+      const result = timSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = timSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
+
   describe('does not mutate the caller-provided array', () => {
     const sorters: Record<string, (props: { array: number[] }) => unknown> = {
       bubbleSort,
@@ -345,6 +371,7 @@ describe('Sort using index import ', () => {
       radixSort,
       selectionSort,
       shellSort,
+      timSort,
     };
 
     for (const [name, sortFn] of Object.entries(sorters)) {

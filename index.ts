@@ -10,6 +10,7 @@ import QuickSort from './src/sorts/QuickSort';
 import RadixSort from './src/sorts/RadixSort';
 import SelectionSort from './src/sorts/SelectionSort';
 import ShellSort from './src/sorts/ShellSort';
+import TimSort from './src/sorts/TimSort';
 import { SortProps, SortTypes } from './src/typeProps';
 
 export function bubbleSort<T extends SortTypes>(props: SortProps<T>) {
@@ -84,4 +85,10 @@ export function shellSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
   const shellSort = new ShellSort({ ascending });
   return shellSort.sort(array, field);
+}
+
+export function timSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const timSort = new TimSort({ ascending });
+  return timSort.sort(array, field);
 }
