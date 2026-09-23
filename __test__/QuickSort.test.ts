@@ -170,3 +170,22 @@ describe('QuickSort test', () => {
     });
   });
 });
+
+describe('QuickSort large inputs', () => {
+  it('Should not overflow the stack with many duplicates', () => {
+    const data = Array.from({ length: 50000 }, (_, i) => i % 5);
+    const sorted = new QuickSort<number>().sort(data);
+    expect([...sorted]).toEqual([...data].sort((a, b) => a - b));
+  });
+
+  it('Should sort many duplicates descending on an object field', () => {
+    const data = Array.from({ length: 20000 }, (_, i) => ({ v: i % 3 }));
+    const sorted = new QuickSort<{ v: number }>({ ascending: false }).sort(
+      data,
+      'v',
+    );
+    expect(sorted.map((x) => x.v)).toEqual(
+      data.map((x) => x.v).sort((a, b) => b - a),
+    );
+  });
+});

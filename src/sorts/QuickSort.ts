@@ -49,7 +49,7 @@ export default class QuickSort<T extends string | number | object>
   }
 
   private quick(array: T[], low: number, high: number, field?: keyof T) {
-    if (low < high) {
+    while (low < high) {
       let pivotIndex: number | undefined;
 
       if (
@@ -61,57 +61,62 @@ export default class QuickSort<T extends string | number | object>
         this.firstLoop = false;
       }
 
-      const pivot = this.partition(array, low, high, field, pivotIndex);
+      const [lt, gt] = this.partition(array, low, high, field, pivotIndex);
 
-      this.quick(array, low, pivot - 1, field);
-      this.quick(array, pivot + 1, high, field);
+      // Recurse into the smaller side and loop on the larger one so stack
+      // depth stays O(log n).
+      if (lt - low < high - gt) {
+        this.quick(array, low, lt - 1, field);
+        low = gt + 1;
+      } else {
+        this.quick(array, gt + 1, high, field);
+        high = lt - 1;
+      }
     }
   }
 
+  // Three-way partition: elements equal to the pivot are grouped in
+  // [lt, gt] and skipped, so many duplicates cannot degrade to O(n^2).
   private partition(
     array: T[],
     low: number,
     high: number,
     field?: keyof T,
     pivotIndex?: number,
-  ) {
-    // A caller-chosen pivot index only picks which VALUE partitions this
-    // split; the element still has to go through the same scan-and-swap
-    // below to land in its correct position. Otherwise, with no random
-    // pivot given, use one to avoid the O(n^2) worst case a fixed
-    // last-element pivot hits on already sorted/reverse-sorted input.
+  ): [number, number] {
+    // A caller-chosen pivot index only picks the pivot VALUE of this split.
+    // Otherwise use a random one to avoid the O(n^2) worst case of a fixed
+    // pivot on already sorted/reverse-sorted input.
     const chosenIndex =
       pivotIndex !== undefined
         ? pivotIndex
         : low + Math.floor(Math.random() * (high - low + 1));
-    [array[chosenIndex], array[high]] = [array[high], array[chosenIndex]];
 
-    let pivot;
+    const valueOf = (item: T) =>
+      (field ? getFieldValue(item, field) : item) as number;
+    const before = (a: number, b: number) => (this.ascending ? a < b : a > b);
 
-    if (field) {
-      pivot = getFieldValue(array[high] as T, field) as number;
-    } else {
-      pivot = array[high] as number;
-    }
+    const pivot = valueOf(array[chosenIndex]);
 
-    let i = low - 1;
+    let lt = low;
+    let gt = high;
+    let i = low;
 
-    for (let j = low; j <= high - 1; j++) {
-      let currentValue;
+    while (i <= gt) {
+      const current = valueOf(array[i]);
 
-      if (field) {
-        currentValue = getFieldValue(array[j] as T, field) as number;
-      } else {
-        currentValue = array[j] as number;
-      }
-
-      if (this.ascending ? currentValue < pivot : currentValue > pivot) {
+      if (before(current, pivot)) {
+        [array[lt], array[i]] = [array[i], array[lt]];
+        lt++;
         i++;
-        [array[i], array[j]] = [array[j], array[i]];
+      } else if (before(pivot, current)) {
+        [array[i], array[gt]] = [array[gt], array[i]];
+        gt--;
+      } else {
+        i++;
       }
     }
 
-    [array[i + 1], array[high]] = [array[high], array[i + 1]];
-    return i + 1;
+    return [lt, gt];
   }
 }
