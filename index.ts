@@ -3,6 +3,7 @@ import BucketSort from './src/sorts/BucketSort';
 import CocktailShakerSort from './src/sorts/CocktailShakerSort';
 import CombSort from './src/sorts/CombSort';
 import CountingSort from './src/sorts/CountingSort';
+import GnomeSort from './src/sorts/GnomeSort';
 import HeapSort from './src/sorts/HeapSort';
 import InsertionSort from './src/sorts/InsertionSort';
 import MergeSort from './src/sorts/MergeSort';
@@ -41,6 +42,12 @@ export function countingSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
   const cointingSort = new CountingSort({ ascending });
   return cointingSort.sort(array, field);
+}
+
+export function gnomeSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const gnomeSort = new GnomeSort({ ascending });
+  return gnomeSort.sort(array, field);
 }
 
 export function heapSort<T extends SortTypes>(props: SortProps<T>) {

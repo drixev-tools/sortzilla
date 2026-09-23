@@ -33,6 +33,7 @@ yarn add @drixev/sortzilla
 - Cocktail Shaker Sort
 - Comb Sort
 - Tim Sort
+- Gnome Sort
 
 ---
 

@@ -5,6 +5,7 @@ import {
   cocktailShakerSort,
   combSort,
   countingSort,
+  gnomeSort,
   heapSort,
   insertionSort,
   mergeSort,
@@ -135,6 +136,31 @@ describe('Sort using index import ', () => {
 
     it('Should sort object array', () => {
       const result = countingSort({ array: objectArray, field: 'value' });
+
+      expect([...result]).toEqual([
+        { name: 'apple', value: 3 },
+        { name: 'date', value: 4 },
+        { name: 'banana', value: 5 },
+        { name: 'cherry', value: 8 },
+      ]);
+    });
+  });
+
+  describe('gnomeSort', () => {
+    it('Should sort string array', () => {
+      const result = gnomeSort({ array: stringArray });
+
+      expect([...result]).toEqual(['apple', 'banana', 'cherry', 'date']);
+    });
+
+    it('Should sort number array', () => {
+      const result = gnomeSort({ array: numberArray });
+
+      expect([...result]).toEqual([3, 4, 5, 8]);
+    });
+
+    it('Should sort object array', () => {
+      const result = gnomeSort({ array: objectArray, field: 'value' });
 
       expect([...result]).toEqual([
         { name: 'apple', value: 3 },
@@ -364,6 +390,7 @@ describe('Sort using index import ', () => {
       cocktailShakerSort,
       combSort,
       countingSort,
+      gnomeSort,
       heapSort,
       insertionSort,
       mergeSort,
