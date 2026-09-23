@@ -14,6 +14,7 @@ import RadixSort from './src/sorts/RadixSort';
 import SelectionSort from './src/sorts/SelectionSort';
 import ShellSort from './src/sorts/ShellSort';
 import TimSort from './src/sorts/TimSort';
+import TreeSort from './src/sorts/TreeSort';
 import { SortProps, SortTypes } from './src/typeProps';
 
 export function bitonicSort<T extends SortTypes>(props: SortProps<T>) {
@@ -112,4 +113,10 @@ export function timSort<T extends SortTypes>(props: SortProps<T>) {
   const { ascending, array, field } = props;
   const timSort = new TimSort({ ascending });
   return timSort.sort(array, field);
+}
+
+export function treeSort<T extends SortTypes>(props: SortProps<T>) {
+  const { ascending, array, field } = props;
+  const treeSort = new TreeSort({ ascending });
+  return treeSort.sort(array, field);
 }

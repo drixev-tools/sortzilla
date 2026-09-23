@@ -44,6 +44,7 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Gnome Sort
 - Cycle Sort
 - Bitonic Sort
+- Tree Sort
 
 ---
 

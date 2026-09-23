@@ -71,8 +71,8 @@ manually](#how-to-pick-this-back-up-manually).
 | 6 | Tim Sort | Medium | O(n log n) | DONE | `b3b1c65` |
 | 7 | Gnome Sort | Low | O(n²) | DONE | `98260c1` |
 | 8 | Cycle Sort | Low | O(n²) | DONE | `f918d2b` |
-| 9 | Bitonic Sort | Low | O(n log²n) | DONE | — |
-| 10 | Tree Sort | Low | O(n log n) avg, O(n²) worst | PENDING | — |
+| 9 | Bitonic Sort | Low | O(n log²n) | DONE | `b2b3f13` |
+| 10 | Tree Sort | Low | O(n log n) avg, O(n²) worst | DONE | — |
 
 Rationale for each candidate (why it's worth adding, and its trade-offs)
 is kept below, unchanged from the original review.

@@ -36,6 +36,7 @@ yarn add @drixev/sortzilla
 - Gnome Sort
 - Cycle Sort
 - Bitonic Sort
+- Tree Sort
 
 ---
 
