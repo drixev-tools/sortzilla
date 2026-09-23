@@ -30,6 +30,7 @@ yarn add @drixev/sortzilla
 - Radix Sort
 - Shell Sort
 - Bucket Sort
+- Cocktail Shaker Sort
 
 ---
 
