@@ -3,15 +3,12 @@
 <DESCRIPTION>  
 A TypeScript/JavaScript library that provides classic **sorting algorithms** with a simple and function-oriented API.
 
----
-
 ## Installation
 
 ```bash
 npm install @drixev/sortzilla
 ```
 
----
 
 ## Usage
 
@@ -23,8 +20,6 @@ const result = bubbleSort({ array: [5, 3, 8, 1] });
 console.log([...result]); // [1, 3, 5, 8]
 console.log(result.byDesc()); // [8, 5, 3, 1]
 ```
-
----
 
 ## Supported Algorithms
 
@@ -46,7 +41,6 @@ console.log(result.byDesc()); // [8, 5, 3, 1]
 - Bitonic Sort
 - Tree Sort
 
----
 
 ## API
 
@@ -76,7 +70,7 @@ type QuickSortProp = SortProps<T> & { ipivot?: number };
   A non-negative `ipivot` only fixes the pivot for the **initial** partition
   of the whole array; recursive sub-partitions always use a random pivot.
 
----
+
 
 Returns a sorted array with:
 
@@ -87,7 +81,6 @@ interface IOrderSort<T> {
 }
 ```
 
----
 
 ## Example with Objects
 
@@ -108,13 +101,20 @@ console.log([...result]);
 // [{ id: 1, name: "Bob" }, { id: 2, name: "Charlie" }, { id: 3, name: "Alice" }]
 ```
 
----
-
-## 🤝 Contributing
-
-If my work has helped you or saved you some time, consider [Buy Me a Coffee☕.](https://buymeacoffee.com/drixev)
-It keeps me energized and motivated to keep creating and improving.
 
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE) © [drixev](https://github.com/drixev)
+
+
+## Support ❤️
+
+I built this extension to help others and keep it free. If it adds value to
+your workflow, consider supporting it:
+
+- Star the repository
+- Share it with other developers
+- Send feedback and suggestions
+- [Buy me a coffee](https://buymeacoffee.com/drixev)
+- [GitHub Sponsors](https://github.com/sponsors/drixev)
+
