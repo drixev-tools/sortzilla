@@ -3,7 +3,6 @@
 [![npm version](https://img.shields.io/npm/v/@drixev/sortzilla.svg)](https://www.npmjs.com/package/@drixev/sortzilla)
 [![License](https://img.shields.io/npm/l/@drixev/sortzilla.svg)](LICENSE)
 
-<DESCRIPTION>  
 A TypeScript/JavaScript library that provides classic **sorting algorithms** with a clean, extensible, and function-oriented API.
 
 ## Installation

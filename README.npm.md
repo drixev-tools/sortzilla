@@ -1,6 +1,5 @@
 # @drixev/sortzilla
 
-<DESCRIPTION>  
 A TypeScript/JavaScript library that provides classic **sorting algorithms** with a simple and function-oriented API.
 
 ## Installation
